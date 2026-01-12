@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../constants';
 
 const Register = ({ onToggle }) => {
     const [email, setEmail] = useState('');
@@ -14,7 +15,7 @@ const Register = ({ onToggle }) => {
         setError('');
         setMessage('');
         try {
-            const response = await axios.post('http://localhost:5001/api/register', { email, password });
+            const response = await axios.post(`${API_BASE_URL}/api/register`, { email, password });
             setMessage(response.data.message);
             setTimeout(() => onToggle(), 2000); // Redirect to login after success
         } catch (err) {

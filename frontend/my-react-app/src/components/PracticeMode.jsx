@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../constants';
 
 const PracticeMode = () => {
     const [timeLeft, setTimeLeft] = useState(0);
@@ -13,7 +14,7 @@ const PracticeMode = () => {
 
     const fetchQuestion = async () => {
         try {
-            const response = await axios.get('http://localhost:5001/api/question');
+            const response = await axios.get(`${API_BASE_URL}/api/question`);
             setQuestion(response.data);
             setAnswer('');
         } catch (err) {

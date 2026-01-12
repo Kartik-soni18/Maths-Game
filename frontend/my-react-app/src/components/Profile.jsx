@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../constants';
 
 const Profile = ({ user, onUpdate }) => {
     const [editing, setEditing] = useState(false);
@@ -11,7 +12,7 @@ const Profile = ({ user, onUpdate }) => {
         e.preventDefault();
         setLoading(true);
         try {
-            const response = await axios.put(`http://localhost:5001/api/profile/${user.user_id}`, profile);
+            const response = await axios.put(`${API_BASE_URL}/api/profile/${user.user_id}`, profile);
             onUpdate({ ...user, profile: response.data });
             setEditing(false);
             setMessage('Profile updated successfully!');

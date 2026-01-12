@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../constants';
 
 const Login = ({ onToggle, onLoginSuccess }) => {
     const [email, setEmail] = useState('');
@@ -12,7 +13,7 @@ const Login = ({ onToggle, onLoginSuccess }) => {
         setLoading(true);
         setError('');
         try {
-            const response = await axios.post('http://localhost:5001/api/login', { email, password });
+            const response = await axios.post(`${API_BASE_URL}/api/login`, { email, password });
             onLoginSuccess(response.data.user);
         } catch (err) {
             setError(err.response?.data?.message || 'Login failed');

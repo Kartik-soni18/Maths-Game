@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { io } from 'socket.io-client';
+import { API_BASE_URL } from '../constants';
 
 const CalculationGame = ({ user }) => {
     const [socket, setSocket] = useState(null);
@@ -10,7 +11,7 @@ const CalculationGame = ({ user }) => {
     const inputRef = useRef(null);
 
     useEffect(() => {
-        const newSocket = io('http://localhost:5001');
+        const newSocket = io(API_BASE_URL);
         setSocket(newSocket);
 
         newSocket.emit('joinGame', {
